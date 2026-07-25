@@ -81,6 +81,14 @@ dev = [
     "mypy>=1.8",
     "ipython>=8.18",
     "python-multipart>=0.0.9",  # needed because tests import solokit.api
+    # Docs site (mkdocs-material, deployed to GitHub Pages)
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
+]
+# Docs-only (no solokit install needed)
+docs = [
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
 ]
 
 [project.urls]

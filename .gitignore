@@ -59,3 +59,7 @@ data/
 tests/e2e/node_modules/
 tests/e2e/screenshots/
 tests/e2e/.puppeteercache/
+
+# MkDocs build output (GitHub Pages deploys this from the GHA artifact, not the repo)
+site/
+_site/
