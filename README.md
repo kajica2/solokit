@@ -2,6 +2,8 @@
 
 Pattern search and analysis toolkit for jazz solo transcriptions.
 
+**📖 Full documentation: <https://kajica2.github.io/solokit/>**
+
 A modernized reimagining of the [Jazzomat](https://jazzomat.hfm-weimar.de/) research
 stack (MeloSpyLib / pymus), built on top of [music21](https://web.mit.edu/music21/)
 and compatible with the [Dig That Lick](https://dig-that-lick.hfm-weimar.de/)
@@ -140,6 +142,23 @@ eyeball what the UI looks like in headless mode.
 | `esac` | (not yet implemented) | 6000+ folk songs | — | research | Essen Folk Song Collection |
 
 Use `--corpus wjazzd` for instant offline searches across the largest local corpus. Use `--corpus dtl` for the full DTL1000 catalog when the network is up.
+
+## Documentation
+
+Full reference docs (getting started, corpus details, pattern search
+syntax, audio backends, API & CLI references) are published to
+GitHub Pages:
+
+- **Live site:** <https://kajica2.github.io/solokit/>
+- **Source:** `docs/` + `mkdocs.yml` in this repo
+
+To build locally:
+
+```bash
+pip install -e ".[docs]"
+mkdocs serve         # http://127.0.0.1:8000/ — hot-reload dev server
+mkdocs build --strict # production build → site/
+```
 
 ## License
 

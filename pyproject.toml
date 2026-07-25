@@ -92,8 +92,10 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/kajicadjuric/solokit"
-Issues = "https://github.com/kajicadjuric/solokit/issues"
+Homepage = "https://kajica2.github.io/solokit/"
+Documentation = "https://kajica2.github.io/solokit/"
+Repository = "https://github.com/kajica2/solokit"
+Issues = "https://github.com/kajica2/solokit/issues"
 # Reference projects
 "Dig That Lick" = "https://dig-that-lick.hfm-weimar.de/"
 "Jazzomat Project" = "https://jazzomat.hfm-weimar.de/"
