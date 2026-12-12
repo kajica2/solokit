@@ -106,6 +106,10 @@ solokit = "solokit.cli:cli"
 [tool.hatch.build.targets.wheel]
 packages = ["src/solokit"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"frontend" = "solokit/frontend"
+"features" = "solokit/feature_configs"
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"

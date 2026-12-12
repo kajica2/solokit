@@ -8,7 +8,7 @@ import click
 from rich.console import Console
 from rich.table import Table
 
-from solokit.data import CORPORA, data_status, download_all
+from solokit.data import CORPORA, data_status, default_data_dir, download_all
 
 console = Console()
 err_console = Console(stderr=True)
@@ -28,7 +28,7 @@ err_console = Console(stderr=True)
     "--data-dir",
     type=click.Path(path_type=Path),
     default=None,
-    help="Target directory. Default: <solokit>/data/.",
+    help="Target directory. Default: SOLOKIT_DATA_DIR or ./data/.",
 )
 @click.option(
     "--force/--no-force",
@@ -63,7 +63,7 @@ def download_corpora(
     if data_dir is None:
         # Default: ./data (current working directory). This works whether
         # solokit is installed from PyPI or run from a git checkout.
-        data_dir = Path.cwd() / "data"
+        data_dir = default_data_dir()
 
     if status:
         _print_status(data_module, data_dir)

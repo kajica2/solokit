@@ -27,6 +27,7 @@ Sources (verified 2026-07-17):
 from __future__ import annotations
 
 import hashlib
+import os
 import shutil
 import urllib.error
 import urllib.request
@@ -34,6 +35,12 @@ import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+
+def default_data_dir() -> Path:
+    """Shared data location for the downloader and local corpus loaders."""
+    configured = os.environ.get("SOLOKIT_DATA_DIR")
+    return Path(configured).expanduser().resolve() if configured else Path.cwd() / "data"
+
 
 # Default download sources. Update CHECKSUMS if these change.
 WJAZD_URL = "https://jazzomat.hfm-weimar.de/download/downloads/wjazzd.db"
