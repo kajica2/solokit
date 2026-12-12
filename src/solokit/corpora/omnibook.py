@@ -25,6 +25,7 @@ from statistics import median
 from typing import TYPE_CHECKING
 
 from solokit.corpora.base import Corpus, CorpusError, SearchResult
+from solokit.data import default_data_dir
 from solokit.patterns.similarity import search_patterns
 from solokit.patterns.transformations import transform as _transform
 
@@ -194,7 +195,7 @@ class OmnibookCorpus(Corpus):
         if data_dir is None:
             # Default to the bundled data.
             # Layout: src/solokit/corpora/omnibook.py → ../../.. → project root
-            data_dir = Path(__file__).parent.parent.parent.parent / "data" / "omnibook"
+            data_dir = default_data_dir() / "omnibook"
         self._data_dir = Path(data_dir)
         if not self._data_dir.is_dir():
             msg = f"Omnibook data not found at {self._data_dir}"

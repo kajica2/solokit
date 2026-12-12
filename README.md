@@ -28,6 +28,23 @@ pattern-search API.
 
 ## Installation
 
+Requires Python 3.11 or 3.12 (recommended). From the repository root:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[api]'
+solokit download-corpora --corpus wjazzd
+solokit download-corpora --status
+solokit serve --host 127.0.0.1 --port 8000
+```
+
+Open <http://127.0.0.1:8000/>. The local corpora are separate downloads, not included in the repository or wheel. Download Omnibook separately for non-commercial research and review the corpus licenses. Set `SOLOKIT_DATA_DIR` to an absolute directory to share downloads across working directories. An explicit `--data-dir` overrides the environment for downloads; set the same location in the environment when searching.
+
+For optional audio support install `.[api,audio]` in the same virtual environment.
+
+Other installation options:
+
 ```bash
 # Core (pattern search, feature extraction, CLI)
 pip install -e .
@@ -35,7 +52,7 @@ pip install -e .
 # With audio transcription support
 pip install -e ".[audio]"
 
-# Everything (server, viz, dev tools)
+# All runtime extras (server, audio, database, viz)
 pip install -e ".[all]"
 ```
 
@@ -162,4 +179,4 @@ mkdocs build --strict # production build → site/
 
 ## License
 
-MIT. The bundled Omnibook corpus is CC BY-NC-SA 2.0 (non-commercial). The bundled WJAZD database is ODbL 1.0.
+MIT. The separately downloaded Omnibook corpus is CC BY-NC-SA 2.0 (non-commercial). The WJAZD database is ODbL 1.0. Code licensing does not override corpus licensing.

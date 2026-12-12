@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from solokit.corpora.base import Corpus, CorpusError, SearchResult
+from solokit.data import default_data_dir
 from solokit.patterns.similarity import search_patterns
 from solokit.patterns.transformations import transform as _transform
 
@@ -188,7 +189,7 @@ class WJAZDCorpus(Corpus):
 
     def __init__(self, db_path: str | Path | None = None) -> None:
         if db_path is None:
-            db_path = Path(__file__).parent.parent.parent.parent / "data" / "wjazzd.db"
+            db_path = default_data_dir() / "wjazzd.db"
         self._db_path = Path(db_path)
         if not self._db_path.is_file():
             msg = (

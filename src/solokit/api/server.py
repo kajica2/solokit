@@ -16,6 +16,7 @@ Or via CLI:  solokit serve
 from __future__ import annotations
 
 import os
+import re
 import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -48,15 +49,21 @@ AVAILABLE_CORPORA: tuple[str, ...] = ("dtl", "omnibook", "wjazzd")
 
 # Where the bundled frontend lives relative to this file.
 # Layout: src/solokit/api/server.py  →  ../../../frontend/  (i.e. project_root/frontend/)
-_FRONTEND_DIR = Path(__file__).resolve().parent.parent.parent.parent / "frontend"
+_PACKAGE_DIR = Path(__file__).resolve().parents[1]
+_PROJECT_ROOT = Path(__file__).resolve().parents[3]
+_FRONTEND_DIR = _PACKAGE_DIR / "frontend"
+if not _FRONTEND_DIR.is_dir():
+    _FRONTEND_DIR = _PROJECT_ROOT / "frontend"
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Initialize a DTL corpus client at startup, close on shutdown."""
     app.state.dtl = DTLCorpus()
-    yield
-    app.state.dtl.close()
+    try:
+        yield
+    finally:
+        app.state.dtl.close()
 
 
 def _cors_origins() -> list[str]:
@@ -143,7 +150,7 @@ def create_app() -> FastAPI:
     # ------------------------------------------------------------------
 
     @app.post("/search", response_model=SearchResponse)
-    async def search(req: SearchRequest) -> SearchResponse:
+    def search(req: SearchRequest) -> SearchResponse:
         """Dispatch a pattern search to each requested corpus and aggregate.
 
         Each corpus (dtl, omnibook, wjazzd) has its own concrete search backend.
@@ -305,7 +312,7 @@ def create_app() -> FastAPI:
     # ------------------------------------------------------------------
 
     @app.post("/features", response_model=FeatureResponse)
-    async def features(req: FeatureRequest) -> FeatureResponse:
+    def features(req: FeatureRequest) -> FeatureResponse:
         from solokit.core.solo import Solo, SoloMetadata
         from solokit.core.transcription import NoteEvent, Transcription
         from solokit.features import FeatureMachine
@@ -409,10 +416,11 @@ def _config_path(name: str):
     Returns None if neither exists.
     """
     # Project root: three parents up from this file (src/solokit/api/server.py).
-    project_root = Path(__file__).resolve().parent.parent.parent.parent
-    for sub in ("features", "configs"):
-        candidate = project_root / sub / f"{name}.yaml"
-        if candidate.exists():
+    if re.fullmatch(r"[A-Za-z0-9_-]+", name) is None:
+        return None
+    for directory in (_PACKAGE_DIR / "feature_configs", _PROJECT_ROOT / "features", _PROJECT_ROOT / "configs"):
+        candidate = directory / f"{name}.yaml"
+        if candidate.is_file():
             return str(candidate)
     return None
 
