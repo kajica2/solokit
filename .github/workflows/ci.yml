@@ -1,0 +1,37 @@
+name: Python CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and lightweight test dependencies
+        run: python -m pip install '.[api]' pytest pytest-cov hypothesis
+      - name: Check dependency consistency
+        run: python -m pip check
+      - name: Run offline unit and API tests
+        run: >-
+          python -m pytest tests/
+          -m 'not audio and not slow and not network'
+          --ignore=tests/test_wjazzd_corpus.py
+      - name: Smoke test installed package outside checkout
+        run: |
+          cd "$RUNNER_TEMP"
+          solokit --help
+          python -c "from fastapi.testclient import TestClient; from solokit.api.server import create_app, _config_path; from pathlib import Path; c=TestClient(create_app()); assert c.get('/').status_code == 200; assert c.get('/static/js/app.js').status_code == 200; assert Path(_config_path('basic')).is_file()"
